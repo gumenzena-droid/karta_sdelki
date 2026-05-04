@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Путь к сделке в новостройке</title>
+  <style>
+    :root{
+      --bg:#07070b; --bg2:#11101a; --card:rgba(255,255,255,.075); --card2:rgba(255,255,255,.12);
+      --text:#f5f0ff; --muted:rgba(245,240,255,.68); --gold:#d9b875; --violet:#8f5cff; --pink:#ff4fd8;
+      --green:#6fffc1; --red:#ff667a; --line:rgba(217,184,117,.28);
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--text);background:radial-gradient(circle at 20% 5%,rgba(143,92,255,.35),transparent 28%),radial-gradient(circle at 80% 20%,rgba(217,184,117,.18),transparent 30%),linear-gradient(135deg,var(--bg),#0c0a13 55%,#141020);min-height:100vh;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;background:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(circle at center,#000,transparent 78%);pointer-events:none;z-index:0}
+    .orb{position:fixed;border-radius:50%;filter:blur(18px);opacity:.55;pointer-events:none;z-index:0;animation:float 9s ease-in-out infinite}.orb.one{width:270px;height:270px;background:rgba(143,92,255,.28);left:-80px;top:35%}.orb.two{width:220px;height:220px;background:rgba(217,184,117,.22);right:-60px;top:10%;animation-delay:-3s}
+    @keyframes float{50%{transform:translateY(-30px) translateX(18px)}}
+    .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:28px 20px 70px}
+    .hero{min-height:92vh;display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+    .badge{display:inline-flex;gap:10px;align-items:center;border:1px solid rgba(217,184,117,.35);background:rgba(217,184,117,.08);padding:10px 14px;border-radius:999px;color:#f4d99b;font-size:13px;letter-spacing:.08em;text-transform:uppercase}.badge:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 18px var(--green)}
+    h1{font-size:clamp(42px,7.5vw,96px);line-height:.9;margin:22px 0 18px;letter-spacing:-.07em}.grad{background:linear-gradient(90deg,#fff,var(--gold),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}.lead{font-size:clamp(18px,2vw,24px);color:var(--muted);line-height:1.45;max-width:710px}.ctaRow{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}.btn{border:0;cursor:pointer;color:#0a0810;background:linear-gradient(135deg,var(--gold),#fff1bd);padding:16px 22px;border-radius:18px;font-weight:800;font-size:15px;box-shadow:0 18px 50px rgba(217,184,117,.25);transition:.25s;text-decoration:none;display:inline-flex;align-items:center;gap:10px}.btn:hover{transform:translateY(-3px) scale(1.02)}.btn.secondary{background:rgba(255,255,255,.08);color:var(--text);border:1px solid rgba(255,255,255,.18);box-shadow:none}
+    .device{aspect-ratio:9/16;max-width:390px;justify-self:center;border:1px solid rgba(255,255,255,.16);border-radius:38px;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));box-shadow:0 30px 90px rgba(0,0,0,.48);padding:18px;position:relative;overflow:hidden}.device:before{content:"";position:absolute;inset:-80px;background:conic-gradient(from 120deg,transparent,var(--violet),transparent,var(--gold),transparent);animation:spin 8s linear infinite;opacity:.25}.phoneInner{position:relative;height:100%;border-radius:28px;background:rgba(0,0,0,.35);padding:22px;overflow:hidden}.radar{width:210px;height:210px;border-radius:50%;border:1px solid var(--line);margin:30px auto;position:relative;background:radial-gradient(circle,rgba(143,92,255,.22),transparent 60%)}.radar:before{content:"";position:absolute;inset:8px;border-radius:50%;border:1px solid rgba(255,255,255,.08)}.radar:after{content:"";position:absolute;left:50%;top:50%;width:50%;height:2px;background:linear-gradient(90deg,var(--gold),transparent);transform-origin:left center;animation:spin 3s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+    .miniCard{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.07);border-radius:22px;padding:15px;margin-top:12px}.miniCard b{display:block;margin-bottom:5px}.miniCard span{color:var(--muted);font-size:13px}
+    section{padding:70px 0}.title{font-size:clamp(32px,5vw,62px);letter-spacing:-.05em;line-height:.95;margin:0 0 15px}.sub{color:var(--muted);font-size:18px;line-height:1.55;max-width:840px}.panel{border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.065);box-shadow:0 22px 70px rgba(0,0,0,.28);border-radius:32px;padding:28px;backdrop-filter:blur(18px)}
+    .scenario{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}.choice{border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.06);border-radius:24px;padding:20px;cursor:pointer;transition:.25s;min-height:130px}.choice:hover,.choice.active{border-color:var(--gold);background:rgba(217,184,117,.12);transform:translateY(-4px)}.choice .icon{font-size:30px;margin-bottom:14px}.choice b{display:block}.choice p{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.4}
+    .map{position:relative;margin-top:34px;padding:20px 0}.track{position:absolute;left:32px;top:40px;bottom:40px;width:2px;background:linear-gradient(var(--gold),var(--violet),var(--pink));opacity:.55}.step{display:grid;grid-template-columns:66px 1fr;gap:18px;position:relative;margin:0 0 18px}.num{width:62px;height:62px;border-radius:20px;display:grid;place-items:center;font-weight:900;background:linear-gradient(135deg,rgba(217,184,117,.32),rgba(143,92,255,.22));border:1px solid rgba(255,255,255,.15);box-shadow:0 0 25px rgba(143,92,255,.18)}.stepCard{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);border-radius:26px;padding:20px;transition:.25s;cursor:pointer}.stepCard:hover{background:rgba(255,255,255,.1);transform:translateX(4px)}.stepTop{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}.step h3{margin:0;font-size:22px}.risk{font-size:12px;color:#ffd9df;border:1px solid rgba(255,102,122,.35);background:rgba(255,102,122,.1);border-radius:999px;padding:7px 10px;white-space:nowrap}.details{display:none;margin-top:14px;color:var(--muted);line-height:1.55}.step.open .details{display:block;animation:fade .35s ease}.details strong{color:#fff}.tag{display:inline-flex;margin:6px 6px 0 0;padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);font-size:12px;color:var(--muted)}@keyframes fade{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+    .quiz{display:grid;grid-template-columns:1fr .8fr;gap:22px;align-items:start}.progress{height:10px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;margin:18px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--violet));transition:.5s}.question{font-size:28px;font-weight:900;line-height:1.1;margin:18px 0}.answers{display:grid;gap:12px}.answer{border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.055);border-radius:18px;padding:16px;text-align:left;color:var(--text);font-size:15px;cursor:pointer;transition:.2s}.answer:hover{border-color:var(--gold);background:rgba(217,184,117,.12)}.scoreBox{text-align:center}.scoreCircle{width:220px;height:220px;border-radius:50%;margin:12px auto 18px;display:grid;place-items:center;background:conic-gradient(var(--gold) calc(var(--score)*1%),rgba(255,255,255,.08) 0);position:relative}.scoreCircle:before{content:"";position:absolute;inset:14px;border-radius:50%;background:#0d0b14}.scoreCircle span{position:relative;font-size:52px;font-weight:950}.hidden{display:none!important}
+    .benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}.benefit{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);border-radius:24px;padding:22px}.benefit b{display:block;font-size:20px;margin-bottom:8px}.benefit p{color:var(--muted);line-height:1.5;margin:0}.final{background:linear-gradient(135deg,rgba(217,184,117,.15),rgba(143,92,255,.14));border-color:rgba(217,184,117,.35)}
+    .sticky{position:fixed;right:18px;bottom:18px;z-index:5}.sticky .btn{border-radius:999px;padding:14px 18px}
+
+    .channelBox{margin-top:22px;border:1px solid rgba(143,92,255,.28);background:linear-gradient(135deg,rgba(143,92,255,.12),rgba(255,255,255,.05));border-radius:24px;padding:20px}.channelBox b{display:block;font-size:20px;margin-bottom:8px}.channelBox p{margin:0;color:var(--muted);line-height:1.55}.btn.channel{background:linear-gradient(135deg,var(--violet),#ffb7f1);color:#fff;box-shadow:0 18px 50px rgba(143,92,255,.25)}
+    @media(max-width:900px){.hero,.quiz{grid-template-columns:1fr}.device{display:none}.scenario,.benefits{grid-template-columns:1fr}.wrap{padding:18px 14px 90px}.panel{padding:20px}.step{grid-template-columns:52px 1fr}.track{left:25px}.num{width:50px;height:50px;border-radius:16px}.stepTop{display:block}.risk{display:inline-flex;margin-top:12px}section{padding:45px 0}.sticky{left:14px;right:14px}.sticky .btn{width:100%;justify-content:center}}
+  </style>
+</head>
+<body>
+  <div class="orb one"></div><div class="orb two"></div>
+  <div class="wrap">
+    <header class="hero" id="top">
+      <div>
+        <div class="badge">интерактивная карта покупки новостройки</div>
+        <h1>Путь к сделке<br><span class="grad">без хаоса, страха и переплат</span></h1>
+        <p class="lead">Постройте свою карту покупки квартиры в новостройке: от цели и ипотеки до выбора ЖК, проверки цены и выхода на сделку. Сервис покажет, где чаще всего теряют деньги — и на каком этапе вам нужен эксперт.</p>
+        <div class="ctaRow">
+          <a class="btn" href="#diagnostic">Построить мой путь →</a>
+          <a class="btn secondary" href="#map">Посмотреть этапы</a>
+        </div>
+      </div>
+      <div class="device">
+        <div class="phoneInner">
+          <div class="badge">smart deal map</div>
+          <div class="radar"></div>
+          <div class="miniCard"><b>Риск переплаты</b><span>диагностика по 12 этапам</span></div>
+          <div class="miniCard"><b>Ипотека</b><span>выбор условий до сделки</span></div>
+          <div class="miniCard"><b>Сопровождение</b><span>проводник 24/7</span></div>
+        </div>
+      </div>
+    </header>
+
+    <section id="intro">
+      <div class="panel">
+        <h2 class="title">Почему карта пути важнее обычного чек-листа?</h2>
+        <p class="sub">Покупка новостройки кажется простой только на рекламе. На деле клиент проходит цепочку решений: ипотека, район, застройщик, ЖК, планировка, цена, скидки, бронь, договор. Ошибка на одном этапе может стоить сотни тысяч или миллионы рублей. Эта карта показывает весь путь заранее — и снимает страх неизвестности.</p>
+      </div>
+    </section>
+
+    <section id="scenario">
+      <h2 class="title">Выберите свой сценарий покупки</h2>
+      <p class="sub">Карта адаптируется под вашу цель: для жизни, переезда, инвестиций или сдачи в аренду.</p>
+      <div class="scenario">
+        <div class="choice active" data-scenario="life"><div class="icon">🏡</div><b>Для жизни</b><p>комфорт, инфраструктура, семейный сценарий</p></div>
+        <div class="choice" data-scenario="move"><div class="icon">🧳</div><b>Для переезда</b><p>район, безопасность, новая среда</p></div>
+        <div class="choice" data-scenario="invest"><div class="icon">📈</div><b>Инвестиция</b><p>рост цены, ликвидность, выход</p></div>
+        <div class="choice" data-scenario="rent"><div class="icon">🔑</div><b>Для аренды</b><p>спрос, окупаемость, планировка</p></div>
+      </div>
+    </section>
+
+    <section id="map">
+      <h2 class="title">Карта движения к сделке</h2>
+      <p class="sub">Нажимайте на этапы — внутри подсказки, ошибки и точки риска.</p>
+      <div class="map panel">
+        <div class="track"></div>
+        <div id="steps"></div>
+      </div>
+    </section>
+
+    <section id="diagnostic">
+      <h2 class="title">Мини-диагностика: где вы сейчас?</h2>
+      <p class="sub">Ответьте на 5 вопросов. В финале сервис покажет ваш уровень риска и даст рекомендацию.</p>
+      <div class="quiz">
+        <div class="panel">
+          <div id="qCount" class="badge">вопрос 1 из 5</div>
+          <div class="progress"><div class="bar" id="bar"></div></div>
+          <div class="question" id="question"></div>
+          <div class="answers" id="answers"></div>
+        </div>
+        <div class="panel scoreBox" id="resultBox">
+          <div class="badge">ваш результат</div>
+          <div class="scoreCircle" id="scoreCircle" style="--score:0"><span id="scoreNum">0</span></div>
+          <h3 id="resultTitle">Пройдите диагностику</h3>
+          <p class="sub" id="resultText">После ответов здесь появится персональная оценка.</p>
+          <a class="btn hidden" id="tgBtn" href="https://t.me/m/Fs2CVmgGNzli" target="_blank">Получить личный разбор →</a>
+          <a class="btn secondary hidden" id="channelBtn" href="https://t.me/Elena_Gumen_krd" target="_blank">Перейти в Telegram-канал</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="free">
+      <div class="panel final">
+        <h2 class="title">Со мной покупка новостройки для вас — бесплатно</h2>
+        <p class="sub">Мою работу оплачивает застройщик — так устроен рынок новостроек. Но мой клиент — вы. Я заинтересована подобрать вариант, который подходит именно вам, а не просто «угодить застройщику».</p>
+        <div class="benefits">
+          <div class="benefit"><b>0 ₽ за сопровождение</b><p>Вы не платите мне комиссию за покупку новостройки.</p></div>
+          <div class="benefit"><b>Ипотека бесплатно</b><p>Открытие ипотеки и подбор условий через сильного брокера.</p></div>
+          <div class="benefit"><b>24/7 рядом</b><p>Я проведу вас за руку по всему пути: от выбора до сделки.</p></div>
+          <div class="benefit"><b>Лучшие кураторы</b><p>Доступ к кураторам от застройщиков и актуальным условиям.</p></div>
+          <div class="benefit"><b>Опыт и система</b><p>Вы не проходите сделку вслепую — у вас есть карта и проводник.</p></div>
+          <div class="benefit"><b>Фокус на вас</b><p>Цель — подобрать безопасный, выгодный и подходящий объект.</p></div>
+        </div>
+        <div class="ctaRow">
+          <a class="btn" href="https://t.me/m/Fs2CVmgGNzli" target="_blank">Хочу пройти путь правильно →</a>
+          <a class="btn channel" href="https://t.me/Elena_Gumen_krd" target="_blank">Перейти в Telegram-канал</a>
+          <a class="btn secondary" href="#top">Вернуться к началу</a>
+        </div>
+        <div class="channelBox">
+          <b>Что вы найдёте в моём Telegram-канале?</b>
+          <p>Лучшие предложения по новостройкам с реальными цифрами, разборы ЖК, ипотечные сценарии, скидки от застройщиков и много практической пользы для тех, кто хочет купить недвижимость без переплат и хаоса.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="sticky"><a class="btn" href="https://t.me/m/Fs2CVmgGNzli" target="_blank">Связаться со мной</a></div>
+
+<script>
+const tgLink='https://t.me/m/Fs2CVmgGNzli';
+const channelLink='https://t.me/Elena_Gumen_krd';
+const stages=[
+ ['Определение цели покупки','Не начинайте с ЖК. Начните с ответа: зачем вам квартира — жить, переехать, инвестировать, сдавать или сохранить капитал.','Покупка “на эмоциях” без стратегии.'],
+ ['Финансовая стратегия','Считаем бюджет, первоначальный взнос, комфортный платёж и запас безопасности.','Платёж оказывается выше, чем человек реально готов тянуть.'],
+ ['Открытие ипотеки','Если нужна ипотека — сначала открываем возможность покупки: одобрение, проверка документов, понимание лимита.','Идти в первый банк и терять выгодные условия.'],
+ ['Выбор ипотечных условий','Сравниваем программы: ставка 5% на 3 года, 13% на весь срок, рассрочка, субсидии, акции.','Неверная программа может дать переплату в миллионы.'],
+ ['Выбор района','Оцениваем транспорт, школы, сады, окружение, перспективы развития и качество жизни.','Выбор по красивой рекламе, а не по реальному сценарию жизни.'],
+ ['Выбор застройщика','Смотрим репутацию, прошлые проекты, динамику строительства, проектное финансирование.','Доверять только буклетам и шоуруму.'],
+ ['Выбор ЖК','Сравниваем концепцию, инфраструктуру, сроки, окружение, конкурентные проекты.','Маркетинг может быть сильнее реальной ценности объекта.'],
+ ['Выбор квартиры','Проверяем планировку, этаж, вид, площадь, ремонт, парковку, сценарий перепродажи.','Купить красивую, но неликвидную квартиру.'],
+ ['Проверка ликвидности','Оцениваем, насколько объект будет легко продать или сдать в будущем.','Не думать о выходе из объекта.'],
+ ['Проверка цены и скидок','Смотрим цену за метр, акции, скрытые скидки, условия брони и альтернативы.','Купить дороже, хотя у застройщика есть лучшие условия.'],
+ ['Подготовка к сделке','Проверяем документы, договор, условия оплаты, сроки, бронь, ипотечный маршрут.','Спешка и невнимательность на документах.'],
+ ['Сделка и сопровождение после','Подписание, регистрация, дальнейшие шаги: ремонт, сдача, переезд или инвестиционный выход.','Остаться один на один с вопросами после покупки.']
+];
+const stepsEl=document.getElementById('steps');
+stages.forEach((s,i)=>{stepsEl.insertAdjacentHTML('beforeend',`<div class="step ${i===0?'open':''}"><div class="num">${i+1}</div><div class="stepCard"><div class="stepTop"><h3>${s[0]}</h3><span class="risk">точка риска</span></div><div class="details"><p><strong>Что происходит:</strong> ${s[1]}</p><p><strong>Главная ошибка:</strong> ${s[2]}</p><span class="tag">контроль</span><span class="tag">экономия</span><span class="tag">безопасность</span></div></div></div>`)});
+document.querySelectorAll('.stepCard').forEach(card=>card.addEventListener('click',()=>card.closest('.step').classList.toggle('open')));
+document.querySelectorAll('.choice').forEach(c=>c.addEventListener('click',()=>{document.querySelectorAll('.choice').forEach(x=>x.classList.remove('active'));c.classList.add('active')}));
+const questions=[
+ {q:'Вы уже понимаете точную цель покупки?',a:[['Да, понимаю сценарий и горизонт',20],['Примерно понимаю',12],['Пока просто смотрю варианты',4]]},
+ {q:'Ипотека уже открыта или условия просчитаны?',a:[['Да, есть одобрение/расчёты',20],['Нет, но планирую',8],['Не знаю, какая программа выгоднее',3]]},
+ {q:'Вы сравнивали район по инфраструктуре и перспективам?',a:[['Да, изучала/изучал подробно',18],['Смотрел(а) поверхностно',9],['Выбираю по рекламе и визуалу',2]]},
+ {q:'Вы проверяли ликвидность квартиры?',a:[['Да: планировка, этаж, перепродажа',20],['Только частично',10],['Нет, смотрю что нравится',2]]},
+ {q:'Вы знаете, есть ли скрытые скидки и лучшие условия?',a:[['Да, сравнивал(а) предложения',22],['Есть сомнения',10],['Нет, не знаю как проверить',2]]}
+];
+let qi=0, score=0;
+const qEl=document.getElementById('question'), aEl=document.getElementById('answers'), bar=document.getElementById('bar'), qCount=document.getElementById('qCount');
+function renderQ(){
+ if(qi>=questions.length){showResult();return}
+ qCount.textContent=`вопрос ${qi+1} из ${questions.length}`; bar.style.width=(qi/questions.length*100)+'%'; qEl.textContent=questions[qi].q; aEl.innerHTML='';
+ questions[qi].a.forEach(ans=>{const b=document.createElement('button');b.className='answer';b.textContent=ans[0];b.onclick=()=>{score+=ans[1];qi++;renderQ()};aEl.appendChild(b)})
+}
+function showResult(){bar.style.width='100%'; document.querySelector('#diagnostic .panel').classList.add('hidden'); let title,text;
+ if(score>=82){title='Сильная подготовка, но финальную проверку лучше сделать до брони';text='Вы уже двигаетесь осознанно. Осталось проверить цену, условия ипотеки и ликвидность выбранного объекта — именно здесь часто находят дополнительную выгоду.'}
+ else if(score>=58){title='Хороший старт, но есть точки риска';text='Вы понимаете часть пути, но есть вероятность переплаты или выбора не самой ликвидной квартиры. Личный разбор поможет увидеть, где можно усилить сделку.'}
+ else if(score>=35){title='Высокий риск ошибки и переплаты';text='Сейчас вы можете выбрать объект по эмоциям, рекламе или неполным данным. До брони лучше разобрать ипотеку, район, ЖК и цену с экспертом.'}
+ else {title='Покупать без сопровождения рискованно';text='У вас пока нет полной карты сделки. На этом этапе легко потерять деньги, выбрать неликвид или не увидеть более выгодные условия.'}
+ document.getElementById('scoreCircle').style.setProperty('--score',score); animateNum(score); document.getElementById('resultTitle').textContent=title; document.getElementById('resultText').textContent=text; document.getElementById('tgBtn').href=tgLink; document.getElementById('channelBtn').href=channelLink; document.getElementById('tgBtn').classList.remove('hidden'); document.getElementById('channelBtn').classList.remove('hidden');
+}
+function animateNum(target){let n=0;const el=document.getElementById('scoreNum');const int=setInterval(()=>{n+=2; if(n>=target){n=target;clearInterval(int)} el.textContent=n},18)}
+renderQ();
+</script>
+</body>
+</html>
